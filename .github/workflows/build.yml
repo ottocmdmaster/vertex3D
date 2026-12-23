@@ -34,13 +34,14 @@ jobs:
       - uses: actions/upload-artifact@v4
         with: { name: windows, path: "desktop/dist-installer/*" }
   linux:
-    runs-on: ubuntu-latest
+    runs-on: [self-hosted, fileserver]
     steps:
       - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
-        with: { python-version: "3.12" }
-      - name: Knihovny pro Qt (offscreen)
-        run: sudo apt-get update && sudo apt-get install -y libegl1 libgl1 libxkbcommon0 libfontconfig1 libdbus-1-3
+      # Qt knihovny uz na serveru jsou; zavislosti jen do docasneho venv
+      - name: Python venv
+        run: |
+          python3 -m venv "$RUNNER_TEMP/venv"
+          echo "$RUNNER_TEMP/venv/bin" >> "$GITHUB_PATH"
       - name: Kouřový test
         working-directory: desktop
         run: |
@@ -51,6 +52,14 @@ jobs:
           mkdir out
           (cd desktop && ./packaging/build-deb.sh && cp build/cad3d_1.0_all.deb ../out/)
           tar czf out/Vertex3D-linux.tar.gz --exclude=.venv --exclude=__pycache__ --exclude=build --transform 's#^desktop#Vertex3D-linux#' desktop
+      - name: Ulozit balicky na fileserver (starsi smazat az po ulozeni)
+        run: |
+          set -e
+          D="$HOME/sluzby/github-runner/buildy/vertex3D"
+          rm -rf "$D.new" && mkdir -p "$D.new"
+          cp out/* "$D.new/"
+          rm -rf "$D" && mv "$D.new" "$D"
+          ls -l "$D"
       - uses: actions/upload-artifact@v4
         with: { name: linux, path: out/* }
   macos:
