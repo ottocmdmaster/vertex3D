@@ -1,4 +1,4 @@
-"""Panel Claude: spouští `claude` CLI (žádný API klíč), model ovládá příkazem c3d (= `cad3d --cli`)."""
+"""Panel Claude: spouští `claude` CLI (žádný API klíč), model ovládá příkazem V3D (= `cad3d --cli`)."""
 import json, os, shutil, sys, uuid
 from pathlib import Path
 from PySide6.QtCore import QObject, QProcess, Signal, QProcessEnvironment
@@ -9,7 +9,7 @@ from .core import DATA_DIR
 WS = DATA_DIR / "ws"
 BIN = DATA_DIR / "bin"
 IS_WIN = os.name == "nt"
-C3D = BIN / ("c3d.cmd" if IS_WIN else "c3d")
+V3D = BIN / ("V3D.cmd" if IS_WIN else "V3D")
 
 def app_command() -> list:
     """jak spustit tuto appku z příkazové řádky (zdrojový běh i zabalený .exe)"""
@@ -25,16 +25,17 @@ def find_claude() -> str | None:
 
 def write_launcher():
     BIN.mkdir(parents=True, exist_ok=True)
+    for old in ("c3d", "c3d.cmd"): (BIN / old).unlink(missing_ok=True)   # starý název CLI
     cmd = app_command(); pkg_parent = str(Path(__file__).resolve().parent.parent)
     if IS_WIN:
-        C3D.write_text('@echo off\r\nset PYTHONPATH=%s\r\n"%s" %s --cli %%*\r\n' % (pkg_parent, cmd[0], " ".join(cmd[1:])), encoding="utf8")
+        V3D.write_text('@echo off\r\nset PYTHONPATH=%s\r\n"%s" %s --cli %%*\r\n' % (pkg_parent, cmd[0], " ".join(cmd[1:])), encoding="utf8")
     else:
-        C3D.write_text('#!/bin/sh\nPYTHONPATH="%s" exec "%s" %s --cli "$@"\n' % (pkg_parent, cmd[0], " ".join(cmd[1:])), encoding="utf8"); C3D.chmod(0o755)
+        V3D.write_text('#!/bin/sh\nPYTHONPATH="%s" exec "%s" %s --cli "$@"\n' % (pkg_parent, cmd[0], " ".join(cmd[1:])), encoding="utf8"); V3D.chmod(0o755)
 
 def claude_md(port: int) -> str:
     lang = ("Odpovídej česky, stručně." if i18n.code() == "cs" else
             f"ALWAYS REPLY IN {i18n.english_name().upper()}, concisely (the user does not speak Czech; shape names and notes in {i18n.english_name()} too).")
-    c = str(C3D)
+    c = str(V3D)
     return f"""# Jsi vestavěný asistent 3D modelovací appky Vertex 3D (jako Tinkercad). {lang}
 Appku ovládáš JEN příkazem (CLI) {c} – JSON jako argument (nebo na stdin, když argument vynecháš):
   {c} '{{"op":"add","kind":"box","name":"deska","position":[0,0,0],"size":[100,60,5],"color":"#8B5A2B"}}'
@@ -70,7 +71,7 @@ class ChatModel(QObject):
         if not exe: self.add("info", T("Nelze spustit claude: ", "Cannot start claude: ") + "claude CLI not found (https://claude.ai/code)"); return
         WS.mkdir(parents=True, exist_ok=True); write_launcher(); (WS / "CLAUDE.md").write_text(claude_md(port), encoding="utf8")
         lang_prompt = "Odpovídej česky." if i18n.code() == "cs" else f"Reply in {i18n.english_name()}."
-        args = ["-p", text, "--output-format", "stream-json", "--verbose", "--allowedTools", f"Bash({C3D}:*)", "Read", "--append-system-prompt", lang_prompt]
+        args = ["-p", text, "--output-format", "stream-json", "--verbose", "--allowedTools", f"Bash({V3D}:*)", "Read", "--append-system-prompt", lang_prompt]
         if self.session: args += ["--resume", self.session]
         prog = exe
         if IS_WIN and exe.lower().endswith((".cmd", ".bat")): prog, args = "cmd.exe", ["/c", exe] + args
