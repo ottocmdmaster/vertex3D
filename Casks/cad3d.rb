@@ -4,14 +4,14 @@ cask "cad3d" do
   version "1.0"
   sha256 :no_check   # zip se při každém sestavení v CI vytváří znovu
 
-  url "https://api.github.com/repos/ottocmdmaster/CAD3D/contents/Vertex3D-macOS.zip?ref=install-files",
+  url "https://api.github.com/repos/ottocmdmaster/vertex3D/contents/Vertex3D-macOS.zip?ref=install-files",
       header: [
         "Accept: application/vnd.github.raw",
         "Authorization: token #{ENV.fetch("HOMEBREW_GITHUB_API_TOKEN")}",
       ]
   name "Vertex 3D"
   desc "3D modeller with Claude in a side panel"
-  homepage "https://github.com/ottocmdmaster/CAD3D"
+  homepage "https://github.com/ottocmdmaster/vertex3D"
 
   depends_on macos: ">= :ventura"
 
