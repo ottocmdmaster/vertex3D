@@ -66,19 +66,20 @@ jobs:
     runs-on: macos-latest
     steps:
       - uses: actions/checkout@v4
+        with: { ref: main }   # macOS appka se staví z main
       - name: Sestavení (Swift)
         run: swift build -c release
       - name: Balíček Vertex3D.app
         run: |
           mkdir -p Vertex3D.app/Contents/MacOS out
           mkdir -p Vertex3D.app/Contents/Resources && cp assets/icon.icns Vertex3D.app/Contents/Resources/AppIcon.icns
-          cp .build/release/CAD3D Vertex3D.app/Contents/MacOS/
+          cp .build/release/Vertex3D Vertex3D.app/Contents/MacOS/
           cat > Vertex3D.app/Contents/Info.plist <<'EOT'
           <?xml version="1.0" encoding="UTF-8"?>
           <!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
           <plist version="1.0"><dict>
           <key>CFBundleIconFile</key><string>AppIcon</string><key>CFBundleName</key><string>Vertex 3D</string><key>CFBundleIdentifier</key><string>cz.otto.cad3d</string>
-          <key>CFBundleExecutable</key><string>CAD3D</string><key>CFBundlePackageType</key><string>APPL</string>
+          <key>CFBundleExecutable</key><string>Vertex3D</string><key>CFBundlePackageType</key><string>APPL</string>
           <key>CFBundleVersion</key><string>1</string><key>LSMinimumSystemVersion</key><string>13.0</string>
           <key>NSHighResolutionCapable</key><true/></dict></plist>
           EOT
