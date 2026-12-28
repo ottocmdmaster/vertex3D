@@ -1,0 +1,14 @@
+name: build z main
+# Změna macOS appky v main spustí workflow build ve větvi windows-app (sestaví a zveřejní všechny balíčky).
+on:
+  push:
+    branches: [main]
+    paths: ["Sources/**", "Package.swift", "assets/**", ".github/workflows/**"]
+permissions:
+  actions: write
+jobs:
+  spustit:
+    runs-on: ubuntu-latest
+    steps:
+      - run: gh workflow run build.yml --ref windows-app -R "$GITHUB_REPOSITORY"
+        env: { GH_TOKEN: "${{ github.token }}" }

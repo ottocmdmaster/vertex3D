@@ -96,7 +96,7 @@ brew trust ottocmdmaster/apps                       # Homebrew 7 asks you to tru
 brew install --cask ottocmdmaster/apps/vertex3d     # installs Vertex3D.app into Applications
 ```
 
-You need neither an SSH key nor a token (the tap is cloned over HTTPS). To update: `brew reinstall --cask vertex3d`. To remove: `brew uninstall --cask vertex3d` (add `--zap` to also delete `~/.vertex3d`).
+You need neither an SSH key nor a token (the tap is cloned over HTTPS). To update: `brew update && brew upgrade --cask vertex3d`. To remove: `brew uninstall --cask vertex3d` (add `--zap` to also delete `~/.vertex3d`).
 
 ## Install and run
 
