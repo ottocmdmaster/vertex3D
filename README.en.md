@@ -79,7 +79,7 @@ The repository is public, so downloading needs no login or token. GitHub Actions
 ### apt (Debian / Ubuntu)
 
 ```sh
-curl -LO https://github.com/ottocmdmaster/vertex3D/raw/install-files/cad3d_1.0_all.deb
+curl -Lo cad3d.deb https://github.com/ottocmdmaster/vertex3D/raw/install-files/cad3d_1.0_all.deb
 sudo apt install ./cad3d.deb      # apt pulls in the dependencies itself (python3-venv, …)
 cad3d                             # run it (or from the applications menu)
 ```
@@ -91,12 +91,12 @@ There is no real apt repository yet (`apt install cad3d` without downloading a f
 ### brew (macOS)
 
 ```sh
-brew tap ottocmdmaster/vertex3d https://github.com/ottocmdmaster/vertex3D.git
-brew trust ottocmdmaster/vertex3d                       # Homebrew 7 asks you to trust third-party taps
-brew install --cask ottocmdmaster/vertex3d/vertex3d     # installs Vertex3D.app into Applications
+brew tap ottocmdmaster/apps https://github.com/ottocmdmaster/homebrew_apps.git
+brew trust ottocmdmaster/apps                       # Homebrew 7 asks you to trust third-party taps
+brew install --cask ottocmdmaster/apps/vertex3d     # installs Vertex3D.app into Applications
 ```
 
-You need neither an SSH key nor a token (the tap is cloned over HTTPS; the clone is ~110 MB because the repo also holds the installers branch). To update: `brew reinstall --cask vertex3d`. To remove: `brew uninstall --cask vertex3d` (add `--zap` to also delete `~/.vertex3d`).
+You need neither an SSH key nor a token (the tap is cloned over HTTPS). To update: `brew reinstall --cask vertex3d`. To remove: `brew uninstall --cask vertex3d` (add `--zap` to also delete `~/.vertex3d`).
 
 ## Install and run
 

@@ -80,7 +80,7 @@ Repozitář je veřejný, takže stahování nepotřebuje žádné přihlášen�
 ### apt (Debian / Ubuntu)
 
 ```sh
-curl -LO https://github.com/ottocmdmaster/vertex3D/raw/install-files/cad3d_1.0_all.deb
+curl -Lo cad3d.deb https://github.com/ottocmdmaster/vertex3D/raw/install-files/cad3d_1.0_all.deb
 sudo apt install ./cad3d.deb      # apt sám doinstaluje závislosti (python3-venv, …)
 cad3d                             # spuštění (nebo z menu aplikací)
 ```
@@ -92,12 +92,12 @@ Skutečný apt repozitář (`apt install cad3d` bez stahování souboru) zatím 
 ### brew (macOS)
 
 ```sh
-brew tap ottocmdmaster/vertex3d https://github.com/ottocmdmaster/vertex3D.git
-brew trust ottocmdmaster/vertex3d                       # Homebrew 7 vyžaduje důvěru k cizímu tapu
-brew install --cask ottocmdmaster/vertex3d/vertex3d     # nainstaluje Vertex3D.app do Aplikací
+brew tap ottocmdmaster/apps https://github.com/ottocmdmaster/homebrew_apps.git
+brew trust ottocmdmaster/apps                       # Homebrew 7 vyžaduje důvěru k cizímu tapu
+brew install --cask ottocmdmaster/apps/vertex3d     # nainstaluje Vertex3D.app do Aplikací
 ```
 
-Nepotřebuješ SSH klíč ani token (tap se klonuje přes HTTPS; klon má ~110 MB, protože repo obsahuje i větev s instalátory). Aktualizace: `brew reinstall --cask vertex3d`. Odinstalace: `brew uninstall --cask vertex3d` (s `--zap` smaže i `~/.vertex3d`).
+Nepotřebuješ SSH klíč ani token (tap se klonuje přes HTTPS). Aktualizace: `brew reinstall --cask vertex3d`. Odinstalace: `brew uninstall --cask vertex3d` (s `--zap` smaže i `~/.vertex3d`).
 
 ## Instalace a spuštění
 
