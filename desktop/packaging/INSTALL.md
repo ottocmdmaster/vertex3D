@@ -45,7 +45,7 @@ brew trust ottocmdmaster/apps                       # Homebrew 7 vyžaduje dův�
 brew install --cask ottocmdmaster/apps/vertex3d     # nainstaluje Vertex3D.app do Aplikací
 ```
 
-Nepotřebuješ SSH klíč ani token (tap se klonuje přes HTTPS). Aktualizace: `brew reinstall --cask vertex3d`. Odinstalace: `brew uninstall --cask vertex3d` (s `--zap` smaže i `~/.vertex3d`).
+Nepotřebuješ SSH klíč ani token (tap se klonuje přes HTTPS). Aktualizace: `brew update && brew upgrade --cask vertex3d`. Odinstalace: `brew uninstall --cask vertex3d` (s `--zap` smaže i `~/.vertex3d`).
 
 
 # Install with apt and brew
@@ -72,4 +72,4 @@ brew trust ottocmdmaster/apps                       # Homebrew 7 asks you to tru
 brew install --cask ottocmdmaster/apps/vertex3d     # installs Vertex3D.app into Applications
 ```
 
-You need neither an SSH key nor a token (the tap is cloned over HTTPS). To update: `brew reinstall --cask vertex3d`. To remove: `brew uninstall --cask vertex3d` (add `--zap` to also delete `~/.vertex3d`).
+You need neither an SSH key nor a token (the tap is cloned over HTTPS). To update: `brew update && brew upgrade --cask vertex3d`. To remove: `brew uninstall --cask vertex3d` (add `--zap` to also delete `~/.vertex3d`).

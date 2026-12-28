@@ -80,11 +80,12 @@ jobs:
           <plist version="1.0"><dict>
           <key>CFBundleIconFile</key><string>AppIcon</string><key>CFBundleName</key><string>Vertex 3D</string><key>CFBundleIdentifier</key><string>cz.otto.cad3d</string>
           <key>CFBundleExecutable</key><string>Vertex3D</string><key>CFBundlePackageType</key><string>APPL</string>
-          <key>CFBundleVersion</key><string>1</string><key>LSMinimumSystemVersion</key><string>13.0</string>
+          <key>CFBundleVersion</key><string>${{ github.run_number }}</string><key>CFBundleShortVersionString</key><string>1.0.${{ github.run_number }}</string><key>LSMinimumSystemVersion</key><string>13.0</string>
           <key>NSHighResolutionCapable</key><true/></dict></plist>
           EOT
           codesign --force --sign - Vertex3D.app
           ditto -c -k --keepParent Vertex3D.app out/Vertex3D-macOS.zip
+          echo "1.0.${{ github.run_number }}" > out/VERSION   # čte ji tap homebrew_apps
       - uses: actions/upload-artifact@v4
         with: { name: macos, path: out/* }
   publish:
