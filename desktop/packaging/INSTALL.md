@@ -29,20 +29,20 @@ Repozitář je soukromý, takže balíčky se stahují s tvým přihlášením p
 
 ```sh
 gh api -H "Accept: application/vnd.github.raw" \
-  "repos/ottocmdmaster/CAD3D/contents/cad3d_1.0_all.deb?ref=install-files" > cad3d.deb
+  "repos/ottocmdmaster/vertex3D/contents/cad3d_1.0_all.deb?ref=install-files" > cad3d.deb
 sudo apt install ./cad3d.deb      # apt sám doinstaluje závislosti (python3-venv, …)
 cad3d                             # spuštění (nebo z menu aplikací)
 ```
 
 Při instalaci si balíček sám vytvoří virtuální prostředí v `/opt/cad3d` a stáhne PySide6, manifold3d a numpy, takže potřebuje internet. Aktualizace: stáhni nový `.deb` a spusť `sudo apt install ./cad3d.deb` znovu. Odinstalace: `sudo apt remove cad3d`.
 
-Skutečný apt repozitář (`apt install cad3d` bez stahování souboru) zatím není: u soukromého repa by apt potřeboval přihlášení. Kdyby repo bylo veřejné, stačilo by `curl -LO https://github.com/ottocmdmaster/CAD3D/raw/install-files/cad3d_1.0_all.deb`.
+Skutečný apt repozitář (`apt install cad3d` bez stahování souboru) zatím není: u soukromého repa by apt potřeboval přihlášení. Kdyby repo bylo veřejné, stačilo by `curl -LO https://github.com/ottocmdmaster/vertex3D/raw/install-files/cad3d_1.0_all.deb`.
 
 ### brew (macOS)
 
 ```sh
 export HOMEBREW_GITHUB_API_TOKEN=$(gh auth token)   # token pro stažení ze soukromého repa
-brew tap ottocmdmaster/cad3d git@github.com:ottocmdmaster/CAD3D.git
+brew tap ottocmdmaster/cad3d git@github.com:ottocmdmaster/vertex3D.git
 brew trust ottocmdmaster/cad3d                       # Homebrew 7 vyžaduje důvěru k cizímu tapu
 brew install --cask ottocmdmaster/cad3d/cad3d        # nainstaluje Vertex3D.app do Aplikací
 ```
@@ -58,20 +58,20 @@ The repository is private, so packages are downloaded with your login through th
 
 ```sh
 gh api -H "Accept: application/vnd.github.raw" \
-  "repos/ottocmdmaster/CAD3D/contents/cad3d_1.0_all.deb?ref=install-files" > cad3d.deb
+  "repos/ottocmdmaster/vertex3D/contents/cad3d_1.0_all.deb?ref=install-files" > cad3d.deb
 sudo apt install ./cad3d.deb      # apt pulls in the dependencies itself (python3-venv, …)
 cad3d                             # run it (or from the applications menu)
 ```
 
 On install the package creates a virtual environment in `/opt/cad3d` and downloads PySide6, manifold3d and numpy, so it needs internet access. To update, download the new `.deb` and run `sudo apt install ./cad3d.deb` again. To remove: `sudo apt remove cad3d`.
 
-There is no real apt repository yet (`apt install cad3d` without downloading a file): for a private repo apt would need credentials. If the repo were public, a plain `curl -LO https://github.com/ottocmdmaster/CAD3D/raw/install-files/cad3d_1.0_all.deb` would do.
+There is no real apt repository yet (`apt install cad3d` without downloading a file): for a private repo apt would need credentials. If the repo were public, a plain `curl -LO https://github.com/ottocmdmaster/vertex3D/raw/install-files/cad3d_1.0_all.deb` would do.
 
 ### brew (macOS)
 
 ```sh
 export HOMEBREW_GITHUB_API_TOKEN=$(gh auth token)   # token for downloading from the private repo
-brew tap ottocmdmaster/cad3d git@github.com:ottocmdmaster/CAD3D.git
+brew tap ottocmdmaster/cad3d git@github.com:ottocmdmaster/vertex3D.git
 brew trust ottocmdmaster/cad3d                       # Homebrew 7 asks you to trust third-party taps
 brew install --cask ottocmdmaster/cad3d/cad3d        # installs Vertex3D.app into Applications
 ```

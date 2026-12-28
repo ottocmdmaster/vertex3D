@@ -9,12 +9,13 @@ import SwiftUI
     @Published var busy = false; var session: String? = Project.read(URL(fileURLWithPath: NSHomeDirectory() + "/.cad3d/autosave.cad3D"))?.claudeSession { didSet { Project.autosave() } }; var proc: Process?
     let ws = NSHomeDirectory() + "/.cad3d/ws"
 
-    static let bin = NSHomeDirectory() + "/.cad3d/bin/c3d"
+    static let bin = NSHomeDirectory() + "/.cad3d/bin/V3D"
     func prepare() { try? FileManager.default.createDirectory(atPath: ws, withIntermediateDirectories: true)
         try? FileManager.default.createDirectory(atPath: (Self.bin as NSString).deletingLastPathComponent, withIntermediateDirectories: true)
+        try? FileManager.default.removeItem(atPath: NSHomeDirectory() + "/.cad3d/bin/c3d") // starý název CLI
         let script = """
         #!/bin/sh
-        # c3d – příkazový řádek pro appku Vertex 3D (soukromý Unix socket, žádná síť, žádný HTTP).  c3d '<json>'   c3d list   c3d shot [soubor.png] [preset]
+        # V3D – příkazový řádek pro appku Vertex 3D (soukromý Unix socket, žádná síť, žádný HTTP).  V3D '<json>'   V3D list   V3D shot [soubor.png] [preset]
         S="$HOME/.cad3d/cad3d.sock"
         [ -S "$S" ] || { echo '{"error":"Vertex 3D neběží"}'; exit 1; }
         call() { printf '%s\n' "$1" | /usr/bin/nc -U -w 300 "$S"; }
