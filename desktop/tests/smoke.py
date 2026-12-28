@@ -2,6 +2,7 @@
 Použití: python tests/smoke.py [cesta/k/Vertex3D.exe]   (bez argumentu spustí `python -m cad3d` ze zdrojů)"""
 import os, subprocess, sys, tempfile, time
 from pathlib import Path
+if os.name != "nt": os.environ["HOME"] = tempfile.mkdtemp()   # čistý domov: trvalý runner má v ~/.cad3d autosave z minula
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 from cad3d import api
 

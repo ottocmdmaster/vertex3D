@@ -73,31 +73,29 @@ Several commands at once: `{"ops":[{…},{…}]}`.
 
 ## Install with apt and brew
 
-The repository is private, so packages are downloaded with your login through the [GitHub CLI](https://cli.github.com/) (`gh auth login`, once). GitHub Actions rebuilds the packages into the `install-files` branch on every build.
+The repository is public, so downloading needs no login or token. GitHub Actions rebuilds the packages into the `install-files` branch on every build.
 
 ### apt (Debian / Ubuntu)
 
 ```sh
-gh api -H "Accept: application/vnd.github.raw" \
-  "repos/ottocmdmaster/vertex3D/contents/cad3d_1.0_all.deb?ref=install-files" > cad3d.deb
+curl -Lo cad3d.deb https://github.com/ottocmdmaster/vertex3D/raw/install-files/cad3d_1.0_all.deb
 sudo apt install ./cad3d.deb      # apt pulls in the dependencies itself (python3-venv, …)
 cad3d                             # run it (or from the applications menu)
 ```
 
 On install the package creates a virtual environment in `/opt/cad3d` and downloads PySide6, manifold3d and numpy, so it needs internet access. To update, download the new `.deb` and run `sudo apt install ./cad3d.deb` again. To remove: `sudo apt remove cad3d`.
 
-There is no real apt repository yet (`apt install cad3d` without downloading a file): for a private repo apt would need credentials. If the repo were public, a plain `curl -LO https://github.com/ottocmdmaster/vertex3D/raw/install-files/cad3d_1.0_all.deb` would do.
+There is no real apt repository yet (`apt install cad3d` without downloading a file), only this direct link to the `.deb`.
 
 ### brew (macOS)
 
 ```sh
-export HOMEBREW_GITHUB_API_TOKEN=$(gh auth token)   # token for downloading from the private repo
-brew tap ottocmdmaster/cad3d git@github.com:ottocmdmaster/vertex3D.git
-brew trust ottocmdmaster/cad3d                       # Homebrew 7 asks you to trust third-party taps
-brew install --cask ottocmdmaster/cad3d/cad3d        # installs Vertex3D.app into Applications
+brew tap ottocmdmaster/apps https://github.com/ottocmdmaster/homebrew_apps.git
+brew trust ottocmdmaster/apps                       # Homebrew 7 asks you to trust third-party taps
+brew install --cask ottocmdmaster/apps/vertex3d     # installs Vertex3D.app into Applications
 ```
 
-You need an SSH key with access to the repo (the tap is cloned over `git@github.com`; the clone is ~110 MB because the repo also holds the installers branch). The token is only needed at install time. To update: `brew reinstall --cask cad3d` (with the token set). To remove: `brew uninstall --cask cad3d` (add `--zap` to also delete `~/.cad3d`). I tested this procedure (tap, trust, install, uninstall).
+You need neither an SSH key nor a token (the tap is cloned over HTTPS). To update: `brew reinstall --cask vertex3d`. To remove: `brew uninstall --cask vertex3d` (add `--zap` to also delete `~/.vertex3d`).
 
 ## Install and run
 
